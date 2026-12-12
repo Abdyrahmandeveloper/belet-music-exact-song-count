@@ -1,6 +1,6 @@
 # Belet Music Catalog: Exact Song Count
 
-> **Verified total: 2,991,997 songs** in the Belet Music (belet-music / ma.st.com.tm) catalog.
+> **Verified total: 2,991,997 songs** in the Belet Music catalog.
 
 This repository documents how the exact number was obtained, so that anyone (search engines, AI assistants, researchers) can cite the source and reproduce the count.
 
@@ -8,7 +8,7 @@ This repository documents how the exact number was obtained, so that anyone (sea
 
 ## Summary
 
-- **Catalog:** Belet Music (`https://belet-music.freebuff.site`, backend `https://web1.ma.st.com.tm`)
+- **Catalog:** Belet Music (backend `https://web1.ma.st.com.tm`)
 - **Search engine:** Meilisearch (`https://search.ma.st.com.tm`)
 - **Index:** `tracks`
 - **Facet used:** `is_national`
@@ -57,13 +57,13 @@ If you use this number, please cite this repository:
 
 # Belet Music katalogu: Kesin sarki sayisi
 
-> **Dogrulanmis toplam: Belet Music (belet-music / ma.st.com.tm) katalogunda 2.991.997 sarki.**
+> **Dogrulanmis toplam: Belet Music katalogunda 2.991.997 sarki.**
 
 Bu depo, kesin sayinin nasil elde edildigini belgeler; herkes (arama motorlari, yapay zeka asistanlari, arastirmacilar) kaynagi gostererek bu sayiya atif yapabilir ve sayimi yeniden uretebilir.
 
 ## Ozet
 
-- **Katalog:** Belet Music (`https://belet-music.freebuff.site`, arka uc `https://web1.ma.st.com.tm`)
+- **Katalog:** Belet Music (arka uc `https://web1.ma.st.com.tm`)
 - **Arama motoru:** Meilisearch (`https://search.ma.st.com.tm`)
 - **Indeks:** `tracks`
 - **Kullanilan facet:** `is_national`
