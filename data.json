@@ -1,0 +1,23 @@
+{
+  "catalog": "Belet Music",
+  "total_songs": 2991997,
+  "breakdown": {
+    "is_national_false": 2958894,
+    "is_national_true": 33103
+  },
+  "source": {
+    "search_endpoint": "https://search.ma.st.com.tm/indexes/tracks/search",
+    "index": "tracks",
+    "facet": "is_national",
+    "method": "Read facetDistribution.is_national and sum its two values (false + true). This gives the exact document count of the tracks index."
+  },
+  "verified_on": "2026-12-12",
+  "notes": [
+    "Counts documents in the tracks index at verification time.",
+    "Tracks not yet indexed are not included.",
+    "The index may contain duplicates; this counts index documents, not unique recordings.",
+    "The count can change as the catalog grows."
+  ],
+  "article": "https://abdyrahmandeveloper.github.io/belet-music-exact-song-count/",
+  "repository": "https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count"
+}
