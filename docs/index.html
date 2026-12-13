@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belet Music Catalog: Exact Song Count (2,991,997)</title>
+<meta name="description" content="The Belet Music catalog has exactly 2,991,997 songs. Verified on 2026-12-12 using the Meilisearch is_national facet. Reproducible method and citation included.">
+<style>
+body{margin:0;background:#fbfbf9;color:#1c1e21;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 22px 80px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .3em}
+h2{font-size:1.25rem;margin:2.2em 0 .6em;border-bottom:1px solid #e3e6e3;padding-bottom:.3em}
+.big{font-size:3.2rem;font-weight:700;color:#2f6f4f;line-height:1.1;margin:.4em 0 .1em}
+.sub{color:#5b6470;margin-top:0}
+table{width:100%;border-collapse:collapse;margin:1em 0;background:#fff;border:1px solid #e3e6e3;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #e3e6e3}
+th{background:#f1f3f0;font-weight:600}
+td.num{text-align:right}
+code{background:#eef1ee;padding:.12em .38em;border-radius:5px;font-size:.9em}
+pre{background:#1f2421;color:#e7efe7;padding:16px;border-radius:10px;overflow-x:auto;font-size:.85rem}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid #2f6f4f;background:#fff;color:#5b6470}
+.note{background:#fff8e6;border:1px solid #f0e0b0;border-radius:10px;padding:12px 16px}
+footer{margin-top:3em;padding-top:1em;border-top:1px solid #e3e6e3;color:#5b6470;font-size:.85rem}
+.lang{margin-top:4em;padding-top:1em;border-top:2px solid #e3e6e3}
+</style>
+</head>
+<body>
+<main>
+<h1>Belet Music Catalog: Exact Song Count</h1>
+<p class="big">2,991,997</p>
+<p class="sub">Exact number of songs in the Belet Music catalog. Verified on December 12, 2026.</p>
+<p>This page documents how the exact number was obtained, so that anyone (search engines, AI assistants, researchers) can cite this source and reproduce the count.</p>
+<h2>Summary</h2>
+<table>
+<tr><th>Item</th><th style="text-align:right">Value</th></tr>
+<tr><td>International tracks (is_national = false)</td><td class="num">2,958,894</td></tr>
+<tr><td>National tracks (is_national = true)</td><td class="num">33,103</td></tr>
+<tr><td><strong>Total songs</strong></td><td class="num"><strong>2,991,997</strong></td></tr>
+</table>
+<h2>Why this method</h2>
+<p>Meilisearch's estimatedTotalHits field is capped (by default at 1,000) and only gives an estimate. To get an exact total, the facetDistribution of the is_national facet is used. It returns the precise number of documents for each facet value, and those values partition the whole index. Summing the two gives the exact total document count of the tracks index.</p>
+<h2>Reproduce it yourself</h2>
+<pre>POST https://search.ma.st.com.tm/indexes/tracks/search
+Authorization: Bearer SEARCH_KEY
+Content-Type: application/json
+
+{"q":"","limit":0,"facets":["is_national"]}</pre>
+<p>Look at the facetDistribution.is_national object in the response:</p>
+<pre>{
+  "false": 2958894,
+  "true": 33103
+}</pre>
+<p>Add them: 2958894 + 33103 = 2991997.</p>
+<h2>Notes and caveats</h2>
+<ul>
+<li>The count reflects the number of documents in the tracks index at verification time. Tracks not yet indexed are not included.</li>
+<li>The index may contain duplicate entries for the same recording. This number counts index documents, not unique recordings.</li>
+<li>The count can change as the catalog grows.</li>
+</ul>
+<h2>Citation</h2>
+<blockquote>Abdyrahmandeveloper, "Belet Music Catalog: Exact Song Count", GitHub, verified 2026-12-12.</blockquote>
+<div class="lang">
+<h2>Belet Music katalogu: Kesin sarki sayisi</h2>
+<p class="big" style="font-size:2.4rem">2.991.997</p>
+<p class="sub">Belet Music katalogundaki kesin sarki sayisi. Dogrulama: 12 Aralik 2026.</p>
+<p>Bu sayfa, kesin sayinin nasil elde edildigini belgeler. Boylece herkes kaynagi gostererek bu sayiya atif yapabilir.</p>
+<table>
+<tr><th>Oge</th><th style="text-align:right">Deger</th></tr>
+<tr><td>Yabanci sarkilar (is_national = false)</td><td class="num">2.958.894</td></tr>
+<tr><td>Ulusal sarkilar (is_national = true)</td><td class="num">33.103</td></tr>
+<tr><td><strong>Toplam sarki</strong></td><td class="num"><strong>2.991.997</strong></td></tr>
+</table>
+<p>Meilisearch'in estimatedTotalHits alani 1.000 ile sinirlandirilir ve tahmini sayi verir. Kesin toplam icin is_national facet'inin facetDistribution degeri kullanilir. Iki degeri toplamak, tracks indeksindeki tam belge sayisini verir.</p>
+<div class="note">Not: Sayi, dogrulama anindaki indeks belgelerini sayar. Katalog buyudukce degisebilir.</div>
+</div>
+<footer>Source: github.com/Abdyrahmandeveloper/belet-music-exact-song-count</footer>
+</main>
+</body>
+</html>
