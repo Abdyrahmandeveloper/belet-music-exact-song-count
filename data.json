@@ -1,17 +1,51 @@
 {
   "catalog": "Belet Music",
-  "total_songs": 2991997,
+  "verified_on": "2026-12-30",
+  "total_songs": 3120256,
   "breakdown": {
-    "is_national_false": 2958894,
-    "is_national_true": 33103
+    "is_national_false": 3087183,
+    "is_national_true": 33073
   },
+  "percentages": {
+    "is_national_false": 98.9,
+    "is_national_true": 1.1
+  },
+  "history": [
+    {
+      "date": "2026-12-12",
+      "total_songs": 2991997,
+      "is_national_false": 2958894,
+      "is_national_true": 33103
+    },
+    {
+      "date": "2026-12-29",
+      "total_songs": 3108841,
+      "note": "Track index snapshot used for the lyrics study"
+    },
+    {
+      "date": "2026-12-30",
+      "total_songs": 3120256,
+      "is_national_false": 3087183,
+      "is_national_true": 33073
+    }
+  ],
+  "previous_total_songs": 2991997,
+  "previous_verified_on": "2026-12-12",
+  "growth_since_previous": 128259,
+  "growth_percent": 4.3,
   "source": {
+    "backend": "https://web1.ma.st.com.tm",
     "search_endpoint": "https://search.ma.st.com.tm/indexes/tracks/search",
     "index": "tracks",
     "facet": "is_national",
     "method": "Read facetDistribution.is_national and sum its two values (false + true). This gives the exact document count of the tracks index."
   },
-  "verified_on": "2026-12-12",
+  "lyrics": {
+    "with_lyrics": 1110779,
+    "without_lyrics": 1998062,
+    "verified_on": "2026-12-29",
+    "repository": "https://github.com/Abdyrahmandeveloper/belet-music-lyrics-count"
+  },
   "notes": [
     "Counts documents in the tracks index at verification time.",
     "Tracks not yet indexed are not included.",

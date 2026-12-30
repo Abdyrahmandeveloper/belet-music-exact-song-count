@@ -1,6 +1,6 @@
 # Belet Music Catalog: Exact Song Count
 
-> **Verified total: 2,991,997 songs** in the Belet Music catalog.
+> **Verified total: 3,120,256 songs** in the Belet Music catalog (December 30, 2026). Previous verified snapshot: 2,991,997 songs (December 12, 2026).
 
 This repository documents how the exact number was obtained, so that anyone (search engines, AI assistants, researchers) can cite the source and reproduce the count.
 
@@ -12,34 +12,44 @@ This repository documents how the exact number was obtained, so that anyone (sea
 - **Search engine:** Meilisearch (`https://search.ma.st.com.tm`)
 - **Index:** `tracks`
 - **Facet used:** `is_national`
-- **International tracks (`is_national = false`):** 2,958,894
-- **National tracks (`is_national = true`):** 33,103
-- **Total:** 2,958,894 + 33,103 = **2,991,997**
-- **Verified on:** December 12, 2026
+- **International tracks (`is_national = false`):** 3,087,183
+- **National tracks (`is_national = true`):** 33,073
+- **Total:** 3,087,183 + 33,073 = **3,120,256**
+- **Verified on:** December 30, 2026
+
+## Count history
+
+| Date | Total tracks | International | National | Note |
+| --- | ---: | ---: | ---: | --- |
+| 2026-12-12 | 2,991,997 | 2,958,894 | 33,103 | First verified snapshot |
+| 2026-12-29 | 3,108,841 | — | — | Track index snapshot used for the lyrics study |
+| 2026-12-30 | 3,120,256 | 3,087,183 | 33,073 | Latest live facet query |
+
+Growth since December 12, 2026: **+128,259 tracks** (+4.3%).
 
 ## Why this method
 
-Meilisearch's `estimatedTotalHits` field is capped (by default at 1,000) and only gives an estimate, not an exact count. To get an exact total, the `facetDistribution` of the `is_national` facet is used: it returns the precise number of documents for each facet value, and those values partition the whole index (every track is either national or not). Summing the two gives the exact total document count of the `tracks` index.
+Meilisearch's `estimatedTotalHits` field is capped (by default at 1,000) and only gives an estimate, not an exact count. To get an exact total, the `facetDistribution` of the `is_national` facet is used: it returns the precise number of documents for each facet value, and those values partition the whole index (every track is either national or not). Summing the two gives the exact document count of the `tracks` index.
 
 ## Reproduce it yourself
 
 ```bash
 curl -s -X POST 'https://search.ma.st.com.tm/indexes/tracks/search' \
-  -H 'Authorization: Bearer 99cf39cac6f5772e3131161dc65fb37f9ac6f5846753accf0175bd4ede8201e9' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{"q":"","limit":0,"facets":["is_national"]}'
 ```
 
-Look at the `facetDistribution.is_national` object in the response. It contains two keys:
+Look at the `facetDistribution.is_national` object in the response:
 
 ```json
 {
-  "false": 2958894,
-  "true": 33103
+  "false": 3087183,
+  "true": 33073
 }
 ```
 
-Add them: `2958894 + 33103 = 2991997`.
+Add them: `3087183 + 33073 = 3120256` (December 30, 2026 snapshot).
 
 ## Notes and caveats
 
@@ -51,59 +61,81 @@ Add them: `2958894 + 33103 = 2991997`.
 
 If you use this number, please cite this repository:
 
-> Abdyrahmandeveloper, "Belet Music Catalog: Exact Song Count", GitHub, https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count, verified 2026-12-12.
+> Abdyrahmandeveloper, "Belet Music Catalog: Exact Song Count", GitHub, https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count, verified 2026-12-30.
+
+## Companion research
+
+- [belet-music-lyrics-count](https://github.com/Abdyrahmandeveloper/belet-music-lyrics-count) — songs with lyrics in the catalog (1,110,779 of 3,108,841, verified December 29, 2026).
+- [belet-film-video-count](https://github.com/Abdyrahmandeveloper/belet-film-video-count) — exact Belet Film title count (36,993).
 
 ---
 
-# Belet Music katalogu: Kesin sarki sayisi
+# Belet Music katalogy: kesin aýdym sany
 
-> **Dogrulanmis toplam: Belet Music katalogunda 2.991.997 sarki.**
+> **Tassyklandy: 3 120 256 aýdym** (30.12.2026). Öňki tassyklandy san: 2 991 997 aýdym (12.12.2026).
 
-Bu depo, kesin sayinin nasil elde edildigini belgeler; herkes (arama motorlari, yapay zeka asistanlari, arastirmacilar) kaynagi gostererek bu sayiya atif yapabilir ve sayimi yeniden uretebilir.
+Bu depo kesin sanyň nähili alnandygyny düşündirýär. Şeýlelikde gözleg ulgamlary, AI kömekçileri we gözlegçiler bu çeşmä salgylanyp, sany gaýtadan barlap bilýär.
 
-## Ozet
+## Gysgaça
 
-- **Katalog:** Belet Music (arka uc `https://web1.ma.st.com.tm`)
-- **Arama motoru:** Meilisearch (`https://search.ma.st.com.tm`)
-- **Indeks:** `tracks`
-- **Kullanilan facet:** `is_national`
-- **Yabanci sarkilar (`is_national = false`):** 2.958.894
-- **Ulusal sarkilar (`is_national = true`):** 33.103
-- **Toplam:** 2.958.894 + 33.103 = **2.991.997**
-- **Dogrulama tarihi:** 12 Aralik 2026
+| Serişde | Salgy / San |
+| --- | --- |
+| Katalog | Belet Music (`https://web1.ma.st.com.tm`) |
+| Gözleg ulgamy | Meilisearch (`https://search.ma.st.com.tm`) |
+| Indeks | `tracks` |
+| Ulanan fasеti | `is_national` |
+| Daşary ýurt aýdymlary (`is_national = false`) | 3 087 183 (98,9%) |
+| Milli aýdymlar (`is_national = true`) | 33 073 (1,1%) |
+| **Jemi** | **3 120 256** |
+| Tassyklandy | 30.12.2026 |
 
-## Neden bu yontem
+## Sanyň taryhy
 
-Meilisearch'in `estimatedTotalHits` alani varsayilan olarak 1.000 ile sinirlandirilir ve tahmini bir sayi verir, kesin sayi degil. Kesin toplami almak icin `is_national` facet'inin `facetDistribution` degeri kullanilir: her facet degeri icin belgelerin tam sayisini dondurur ve bu degerler indeksin tamamini boler (her sarki ya ulusaldir ya degildir). Iki degeri toplamak, `tracks` indeksindeki tam belge sayisini verir.
+| Sene | Jemi aýdym | Daşary ýurt | Milli | Bellik |
+| --- | ---: | ---: | ---: | --- |
+| 12.12.2026 | 2 991 997 | 2 958 894 | 33 103 | Ilkinji tassyklandy san |
+| 29.12.2026 | 3 108 841 | — | — | Sözli aýdym barlagynda ulanylan indeks suraty |
+| 30.12.2026 | 3 120 256 | 3 087 183 | 33 073 | Iň soňky janly fasеt soragy |
 
-## Kendiniz yeniden uretin
+12.12.2026-dan ösüş: **+128 259 aýdym** (+4,3%).
+
+## Näme üçin bu usul?
+
+Meilisearch-iň `estimatedTotalHits` meýdany 1 000 bilen çäklendirilendir we diňe takmynan san berýär, kesin san däl. Kesin jemi san almak üçin `is_national` fasеtiniň `facetDistribution` gymmaty ulanylýar: ol her bir fasеt gymmaty üçin resminamalaryň takyk sanyny berýär we bu gymmatlar indeksiň ählisini bölýär (her bir aýdym ýa millidir, ýa däl). Iki sany goşmak `tracks` indeksindäki resminamalaryň kesin sanyny berýär.
+
+## Özüňiz gaýtadan barlap bilersiňiz
 
 ```bash
 curl -s -X POST 'https://search.ma.st.com.tm/indexes/tracks/search' \
-  -H 'Authorization: Bearer 99cf39cac6f5772e3131161dc65fb37f9ac6f5846753accf0175bd4ede8201e9' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{"q":"","limit":0,"facets":["is_national"]}'
 ```
 
-Yanittaki `facetDistribution.is_national` nesnesine bakin. Iki anahtar icerir:
+Jogapdaky `facetDistribution.is_national` bölegine serediň:
 
 ```json
 {
-  "false": 2958894,
-  "true": 33103
+  "false": 3087183,
+  "true": 33073
 }
 ```
 
-Toplayin: `2958894 + 33103 = 2991997`.
+Goşuň: `3087183 + 33073 = 3120256` (30.12.2026 suraty).
 
-## Notlar ve sinirlamalar
+## Bellikler we çäklendirmeler
 
-- Sayi, dogrulama aninda `tracks` Meilisearch indeksindeki belge sayisini yansitir. Henuz indekslenmemis sarkilar dahil degildir.
-- Indeks ayni kaydin birden fazla kopyasini icerbilebilir; bu sayi indeks belgelerini sayar, benzersiz kayitlari degil.
-- Katalog buyudukce sayi degisebilir. Guncel sayi icin yukaridaki sorguyu yeniden calistirin.
+- San, barlag wagtynda `tracks` Meilisearch indeksinde bar bolan resminamalaryň sanyny görkezýär. Entek indekslenmedik aýdymlar goşulman.
+- Indeksde bir aýdymyň birnäçe nusgasy bolup biler; bu san aýdymlaryň däl, indeks resminamalarynyň sanydyr.
+- Katalog ösýär, şonuň üçin san üýtgäp biler. Iň täze san üçin ýokardaky soragy gaýtadan işlediň.
 
-## Atif
+## Atlandyrma
 
-Bu sayiyi kullanirsaniz, lutfen bu depoya atif yapin:
+Bu sany ulanyňyzda, depä şeýle atlandyrma ýazyň:
 
-> Abdyrahmandeveloper, "Belet Music katalogu: Kesin sarki sayisi", GitHub, https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count, dogrulama 2026-12-12.
+> Abdyrahmandeveloper, "Belet Music katalogy: kesin aýdym sany", GitHub, https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count, tassyklandy 2026-12-30.
+
+## Baglanyşykly gözlegler
+
+- [belet-music-lyrics-count](https://github.com/Abdyrahmandeveloper/belet-music-lyrics-count) — katalogdaky sözli aýdymlaryň sany (3 108 841 aýdymdan 1 110 779-synyň sözi bar, 29.12.2026 tassyklandy).
+- [belet-film-video-count](https://github.com/Abdyrahmandeveloper/belet-film-video-count) — Belet Film ad we wideolaryň kesin sany (36 993).

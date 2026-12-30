@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this number, please cite it as below."
 title: "Belet Music Catalog: Exact Song Count"
-abstract: "The Belet Music catalog contains exactly 2,991,997 songs, verified on 2026-12-12 using the Meilisearch is_national facet (2,958,894 international + 33,103 national)."
+abstract: "The Belet Music catalog contains 3,120,256 songs (verified on 2026-12-30 using the Meilisearch is_national facet: 3,087,183 international + 33,073 national). Previous snapshot: 2,991,997 songs (verified 2026-12-12)."
 authors:
   - given-names: "Abdyrahman"
     family-names: "Dowletgulyyew"
     alias: "Abdyrahmandeveloper"
-version: "1.0.0"
-date-released: 2026-12-12
+version: "1.1.0"
+date-released: 2026-12-30
 url: "https://abdyrahmandeveloper.github.io/belet-music-exact-song-count/"
 repository-code: "https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count"
 keywords:

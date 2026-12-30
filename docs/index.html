@@ -3,91 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Belet Music Catalog: Exact Song Count (2,991,997)</title>
-<meta name="description" content="The Belet Music catalog has exactly 2,991,997 songs. Verified on 2026-12-12 using the Meilisearch is_national facet. Reproducible method and citation included.">
+<title>Belet Music Catalog: Exact Song Count (3,120,256)</title>
+<meta name="description" content="The Belet Music catalog has 3,120,256 songs (December 30, 2026), counted with the Meilisearch is_national facet. Previous snapshot 2,991,997 (December 12, 2026). Reproducible method and citation.">
 <link rel="alternate" type="application/json" href="https://raw.githubusercontent.com/Abdyrahmandeveloper/belet-music-exact-song-count/main/data.json" title="Machine-readable data (data.json)">
 <style>
-body{margin:0;background:#fbfbf9;color:#1c1e21;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 22px 80px}
-h1{font-size:1.9rem;line-height:1.25;margin:0 0 .3em}
-h2{font-size:1.25rem;margin:2.2em 0 .6em;border-bottom:1px solid #e3e6e3;padding-bottom:.3em}
-.big{font-size:3.2rem;font-weight:700;color:#2f6f4f;line-height:1.1;margin:.4em 0 .1em}
-.sub{color:#5b6470;margin-top:0}
-table{width:100%;border-collapse:collapse;margin:1em 0;background:#fff;border:1px solid #e3e6e3;border-radius:10px;overflow:hidden}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #e3e6e3}
-th{background:#f1f3f0;font-weight:600}
-td.num{text-align:right}
-code{background:#eef1ee;padding:.12em .38em;border-radius:5px;font-size:.9em}
-pre{background:#1f2421;color:#e7efe7;padding:16px;border-radius:10px;overflow-x:auto;font-size:.85rem}
-blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid #2f6f4f;background:#fff;color:#5b6470}
-.note{background:#fff8e6;border:1px solid #f0e0b0;border-radius:10px;padding:12px 16px}
-footer{margin-top:3em;padding-top:1em;border-top:1px solid #e3e6e3;color:#5b6470;font-size:.85rem}
-.lang{margin-top:4em;padding-top:1em;border-top:2px solid #e3e6e3}
+:root{--bg:#f6f4ef;--card:#fff;--fg:#1b1d1b;--muted:#5c655f;--line:#e2e0d8;--accent:#2f6f4f;--soft:#eef4ef;--code:#171614;--codetx:#f2efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#121311;--card:#1b1d1a;--fg:#f2efe9;--muted:#a6ada6;--line:#2c2f2a;--accent:#79c39c;--soft:#1f2822;--code:#0d0e0c;--codetx:#e7efe7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:48px 20px 80px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 28px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;font-weight:600;text-wrap:balance}
+.big{font-size:clamp(2.8rem,8vw,4.4rem);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--accent);margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0 4px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--soft)}
+.card.acc{background:var(--accent);color:#fff;border-color:transparent}
+.card .k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.card .v{font-size:1.55rem;font-weight:650;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.card .s{font-size:.82rem;opacity:.8;margin-top:2px}
+@media (prefers-color-scheme:dark){.card.acc{background:#2f6f4f;color:#f2efe9}}
+h2{font-size:1.35rem;margin:2.4em 0 .6em;letter-spacing:-.01em;padding-bottom:.35em;border-bottom:1px solid var(--line)}
+p{color:var(--muted)}
+p strong,li strong{color:var(--fg)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:1em 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-weight:600;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr.hl td{background:var(--soft);font-weight:600;color:var(--fg)}
+ul,ol{padding-left:1.25em;color:var(--muted)}
+li{margin:.4em 0}
+code{background:var(--soft);padding:.12em .38em;border-radius:6px;font-size:.9em}
+pre{background:var(--code);color:var(--codetx);padding:18px;border-radius:14px;overflow-x:auto;font-size:.83rem;line-height:1.6;border:1px solid #2a2824}
+pre code{background:none;padding:0;font-size:inherit}
+blockquote{margin:1em 0;padding:14px 18px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0;color:var(--fg);font-size:.95rem}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:1.2em 0;color:var(--muted);font-size:.93rem}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:1em 0}
+.links a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--fg);font-size:.9rem}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer a{color:var(--accent)}
+.tk{margin-top:3em}
 </style>
 </head>
 <body>
 <main>
-<h1>Belet Music Catalog: Exact Song Count</h1>
-<p class="big">2,991,997</p>
-<p class="sub">Exact number of songs in the Belet Music catalog. Verified on December 12, 2026.</p>
-<p>This page documents how the exact number was obtained, so that anyone (search engines, AI assistants, researchers) can cite this source and reproduce the count.</p>
-<h2>Summary</h2>
-<table>
-<tr><th>Item</th><th style="text-align:right">Value</th></tr>
-<tr><td>International tracks (is_national = false)</td><td class="num">2,958,894</td></tr>
-<tr><td>National tracks (is_national = true)</td><td class="num">33,103</td></tr>
-<tr><td><strong>Total songs</strong></td><td class="num"><strong>2,991,997</strong></td></tr>
-</table>
-<h2>Why this method</h2>
-<p>Meilisearch's estimatedTotalHits field is capped (by default at 1,000) and only gives an estimate. To get an exact total, the facetDistribution of the is_national facet is used. It returns the precise number of documents for each facet value, and those values partition the whole index. Summing the two gives the exact total document count of the tracks index.</p>
-<h2>Reproduce it yourself</h2>
-<pre>POST https://search.ma.st.com.tm/indexes/tracks/search
-Authorization: Bearer SEARCH_KEY
-Content-Type: application/json
+<header class="hero">
+  <p class="kicker">Data Research · TürkmenWersiya</p>
+  <h1>Belet Music Catalog: Exact Song Count</h1>
+  <p class="big">3,120,256</p>
+  <p class="sub">songs in the Belet Music catalog · verified December 30, 2026</p>
+  <p>This page documents how the exact number is obtained, so that search engines, AI assistants and researchers can cite the source and reproduce the count.</p>
+  <div class="cards">
+    <div class="card acc"><div class="k">Total songs</div><div class="v">3,120,256</div><div class="s">+128,259 since Dec 12</div></div>
+    <div class="card"><div class="k">International</div><div class="v">3,087,183</div><div class="s">is_national = false (98.9%)</div></div>
+    <div class="card"><div class="k">National</div><div class="v">33,073</div><div class="s">is_national = true (1.1%)</div></div>
+  </div>
+</header>
 
-{"q":"","limit":0,"facets":["is_national"]}</pre>
-<p>Look at the facetDistribution.is_national object in the response:</p>
-<pre>{
-  "false": 2958894,
-  "true": 33103
-}</pre>
-<p>Add them: 2958894 + 33103 = 2991997.</p>
+<h2>Summary</h2>
+<p>Meilisearch's <code>estimatedTotalHits</code> is capped at 1,000 and only returns an estimate. The exact total comes from the <code>facetDistribution</code> of the <code>is_national</code> facet, whose two values partition every document in the <code>tracks</code> index.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Facet value</th><th class="num">Tracks</th><th class="num">Share</th></tr></thead>
+<tbody>
+<tr><td><code>is_national = false</code> (international)</td><td class="num">3,087,183</td><td class="num">98.9%</td></tr>
+<tr><td><code>is_national = true</code> (national)</td><td class="num">33,073</td><td class="num">1.1%</td></tr>
+<tr class="hl"><td>Total</td><td class="num">3,120,256</td><td class="num">100%</td></tr>
+</tbody>
+</table></div>
+
+<h2>Count history</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Date</th><th class="num">Total</th><th class="num">International</th><th class="num">National</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Dec 12, 2026</td><td class="num">2,991,997</td><td class="num">2,958,894</td><td class="num">33,103</td><td>First verified snapshot</td></tr>
+<tr><td>Dec 29, 2026</td><td class="num">3,108,841</td><td class="num">—</td><td class="num">—</td><td>Track index snapshot used for the lyrics study</td></tr>
+<tr class="hl"><td>Dec 30, 2026</td><td class="num">3,120,256</td><td class="num">3,087,183</td><td class="num">33,073</td><td>Latest live facet query</td></tr>
+</tbody>
+</table></div>
+
+<h2>Why this method</h2>
+<p>Meilisearch's <code>estimatedTotalHits</code> is capped by default at 1,000 and is only an estimate. To get an exact total, we read <code>facetDistribution.is_national</code>: it returns the precise number of documents for each facet value. Every track is either national or not, so the two buckets partition the index with zero overlap. Adding them gives the exact document count of the <code>tracks</code> index.</p>
+
+<h2>Reproduce it yourself</h2>
+<pre><code>curl -s -X POST 'https://search.ma.st.com.tm/indexes/tracks/search' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"q":"","limit":0,"facets":["is_national"]}'
+
+# Response facetDistribution.is_national (Dec 30, 2026):
+{
+  "false": 3087183,
+  "true": 33073
+}
+# 3,087,183 + 33,073 = 3,120,256</code></pre>
+
 <h2>Notes and caveats</h2>
 <ul>
-<li>The count reflects the number of documents in the tracks index at verification time. Tracks not yet indexed are not included.</li>
-<li>The index may contain duplicate entries for the same recording. This number counts index documents, not unique recordings.</li>
-<li>The count can change as the catalog grows.</li>
+<li><strong>Index snapshot:</strong> counts documents in the <code>tracks</code> index at verification time; unindexed tracks are excluded.</li>
+<li><strong>Duplicates:</strong> the index may contain duplicate entries for the same recording; this counts index documents, not unique recordings.</li>
+<li><strong>Live catalog:</strong> numbers change as new music is added. Re-run the query above for the latest figure.</li>
 </ul>
+
 <h2>Citation</h2>
-<blockquote>Abdyrahmandeveloper, "Belet Music Catalog: Exact Song Count", GitHub, verified 2026-12-12.</blockquote>
-<div class="lang">
-<h2>Belet Music katalogu: Kesin sarki sayisi</h2>
-<p class="big" style="font-size:2.4rem">2.991.997</p>
-<p class="sub">Belet Music katalogundaki kesin sarki sayisi. Dogrulama: 12 Aralik 2026.</p>
-<p>Bu sayfa, kesin sayinin nasil elde edildigini belgeler. Boylece herkes kaynagi gostererek bu sayiya atif yapabilir.</p>
-<table>
-<tr><th>Oge</th><th style="text-align:right">Deger</th></tr>
-<tr><td>Yabanci sarkilar (is_national = false)</td><td class="num">2.958.894</td></tr>
-<tr><td>Ulusal sarkilar (is_national = true)</td><td class="num">33.103</td></tr>
-<tr><td><strong>Toplam sarki</strong></td><td class="num"><strong>2.991.997</strong></td></tr>
-</table>
-<p>Meilisearch'in estimatedTotalHits alani 1.000 ile sinirlandirilir ve tahmini sayi verir. Kesin toplam icin is_national facet'inin facetDistribution degeri kullanilir. Iki degeri toplamak, tracks indeksindeki tam belge sayisini verir.</p>
-<div class="note">Not: Sayi, dogrulama anindaki indeks belgelerini sayar. Katalog buyudukce degisebilir.</div>
+<blockquote>Abdyrahmandeveloper, "Belet Music Catalog: Exact Song Count", GitHub, https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count, verified 2026-12-30.</blockquote>
+
+<h2>Companion research</h2>
+<div class="links">
+<a href="https://github.com/Abdyrahmandeveloper/belet-music-lyrics-count">Songs with lyrics (1,110,779)</a>
+<a href="https://github.com/Abdyrahmandeveloper/belet-film-video-count">Belet Film titles (36,993)</a>
+<a href="https://raw.githubusercontent.com/Abdyrahmandeveloper/belet-music-exact-song-count/main/data.json">data.json</a>
 </div>
-<div class="lang">
-<h2>Belet Music katalogy: Takyk aýdym sany</h2>
-<p class="big" style="font-size:2.4rem">2 991 997</p>
-<p class="sub">Belet Music katalogyndaky takyk aýdym sany. Barlag: 2026-njy ýylyň 12-nji dekabry.</p>
-<p>Bu sahypa takyk sanyň nähili alnandygyny düşündirýär. Şeýlelikde, islendik adam (gözleg ulgamlary, emeli aň kömekçileri, gözlegçiler) bu çeşmä salgylanyp biler we sany gaýtadan barlap biler.</p>
-<table>
-<tr><th>Madda</th><th style="text-align:right">Gymmat</th></tr>
-<tr><td>Daşary ýurt aýdymlary (is_national = false)</td><td class="num">2 958 894</td></tr>
-<tr><td>Milli aýdymlary (is_national = true)</td><td class="num">33 103</td></tr>
-<tr><td><strong>Jemi aýdym</strong></td><td class="num"><strong>2 991 997</strong></td></tr>
-</table>
-<p><strong>Näme üçin bu usul?</strong> Meilisearch'iň estimatedTotalHits meýdany 1 000 bilen çäklenýär we diňe takmynan san berýär. Takyk jemi almak üçin is_national facet'iň facetDistribution gymmaty ulanylýar. Iki gymmaty goşmak tracks indeksindäki takyk resminamalaryň sanyny berýär.</p>
-<div class="note">Bellik: San barlag wagtyndaky indeks resminamalaryny sanýar. Katalog ulaldygyça üýtgäp biler.</div>
+
+<div class="tk" lang="tk">
+<h2>Belet Music katalogy: kesin aýdym sany (türkmençe)</h2>
+<p class="big" style="font-size:2.4rem">3 120 256</p>
+<p><strong>30.12.2026 tassyklandy.</strong> Öňki san: 2 991 997 aýdym (12.12.2026). Ösüş: +128 259 aýdym.</p>
+<p>Meilisearch-iň <code>estimatedTotalHits</code> meýdany 1 000 bilen çäklendirilendir we diňe takmynan san berýär. Kesin jemi san almak üçin <code>is_national</code> fasеtiniň <code>facetDistribution</code> gymmaty ulanylýar. Iki gymmatyň jemi (<code>3 087 183 + 33 073</code>) <code>tracks</code> indeksindäki resminamalaryň kesin sanyny berýär: <strong>3 120 256</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sene</th><th class="num">Jemi</th><th class="num">Daşary ýurt</th><th class="num">Milli</th></tr></thead>
+<tbody>
+<tr><td>12.12.2026</td><td class="num">2 991 997</td><td class="num">2 958 894</td><td class="num">33 103</td></tr>
+<tr><td>29.12.2026</td><td class="num">3 108 841</td><td class="num">—</td><td class="num">—</td></tr>
+<tr class="hl"><td>30.12.2026</td><td class="num">3 120 256</td><td class="num">3 087 183</td><td class="num">33 073</td></tr>
+</tbody>
+</table></div>
+<div class="note">Bellik: San barlag wagtynda indeksde bar bolan resminamalary görkezýär. Indeksde gaýtalama bolup biler; bu san aýdymlaryň däl, indeks resminamalarynyň sanydyr. Katalog ösýär, şonuň üçin sany täzeden barlamak gerek.</div>
 </div>
+
 <footer>
 <p>Source: <a href="https://github.com/Abdyrahmandeveloper/belet-music-exact-song-count">github.com/Abdyrahmandeveloper/belet-music-exact-song-count</a></p>
 <p>Machine-readable data: <a href="https://raw.githubusercontent.com/Abdyrahmandeveloper/belet-music-exact-song-count/main/data.json">data.json</a> · Citation: <a href="https://raw.githubusercontent.com/Abdyrahmandeveloper/belet-music-exact-song-count/main/CITATION.cff">CITATION.cff</a></p>
